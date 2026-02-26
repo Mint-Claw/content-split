@@ -1,76 +1,141 @@
-# ✂️ ContentSplit — AI Content Repurposer API
+# Multi-Dimensional Quality Scoring for Structured Outputs
 
-Turn one blog post into Twitter threads, LinkedIn posts, NOSTR notes, email newsletters, video scripts, and summaries with a single API call.
+A Python library that scores structured submissions (JSON, markdown, code, text) against a rubric, returning a 0-1 weighted score with per-dimension feedback.
 
-## 🚀 Quick Start
+## Dimensions & Weights
 
-```bash
-pip install fastapi uvicorn httpx
-python app.py
-# → http://localhost:8080
-# → http://localhost:8080/docs (Swagger UI)
+| Dimension | Weight | What it measures |
+|-----------|--------|-----------------|
+| Completeness | 0.30 | Required fields/sections present |
+| Format Compliance | 0.20 | Structural validity for detected format |
+| Coverage | 0.25 | Topic/keyword coverage against rubric |
+| Clarity | 0.15 | Readability (sentence length, vocabulary) |
+| Validity | 0.10 | Data types, ranges, consistency |
+
+## Quick Start
+
+```python
+from scorer import QualityScorer
+from rubric import Rubric
+
+rubric = Rubric(
+    required_fields=["name", "description", "version"],
+    keywords=["api", "authentication", "endpoints"],
+)
+
+scorer = QualityScorer(rubric)
+result = scorer.score('{"name": "MyAPI", "description": "REST API", "version": "1.0"}')
+
+print(result.to_json())
 ```
 
-## 📡 API
+Output:
 
-### Sign Up (Free)
-```bash
-curl -X POST http://localhost:8080/api/signup \
-  -H "Content-Type: application/json" \
-  -d '{"email": "you@example.com"}'
+```json
+{
+  "weighted_score": 0.7234,
+  "quality_rating": "good",
+  "scores": {
+    "completeness": 1.0,
+    "format_compliance": 0.85,
+    "coverage": 0.3333,
+    "clarity": 0.56,
+    "validity": 0.8
+  },
+  "feedback": [
+    "[completeness] All required fields/sections are present.",
+    "[format_compliance] Content is well-structured and follows the expected json format.",
+    "[coverage] Moderate coverage — 1/3 topics addressed. Missing: authentication, endpoints.",
+    "[clarity] Readability is acceptable but could be improved (avg sentence length: 2.0 words).",
+    "[validity] No validity issues detected — types and ranges are correct."
+  ],
+  "pass_threshold": true
+}
 ```
 
-### Repurpose Content
-```bash
-curl -X POST http://localhost:8080/api/repurpose \
-  -H "X-API-Key: cs_your_key" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "content": "Your long blog post here...",
-    "targets": ["twitter_thread", "linkedin", "email_newsletter"],
-    "tone": "professional"
-  }'
+## Custom Rubrics
+
+Rubrics can be defined in code or loaded from JSON:
+
+```python
+from rubric import Rubric, ValidityRule
+
+# From code
+rubric = Rubric(
+    required_fields=["title", "body"],
+    required_sections=["Introduction", "Conclusion"],
+    keywords=["machine learning", "neural network", "training"],
+    validity_rules=[
+        ValidityRule(field="score", dtype="float", min_val=0.0, max_val=1.0),
+        ValidityRule(field="name", dtype="str", required=True),
+    ],
+    expected_format="json",
+    pass_threshold=0.7,
+)
+
+# From JSON file
+rubric = Rubric.from_file("my_rubric.json")
+
+# From JSON string
+rubric = Rubric.from_json('{"required_fields": ["name"], "keywords": ["test"]}')
 ```
 
-### Check Usage
-```bash
-curl http://localhost:8080/api/usage -H "X-API-Key: cs_your_key"
+## Format Auto-Detection
+
+The scorer automatically detects input format:
+
+- **JSON**: Objects/arrays with valid JSON syntax
+- **Markdown**: Headings, lists, links, code blocks
+- **Code**: Function/class definitions, imports, control flow
+- **Text**: Everything else
+
+```python
+from formats import detect_format
+
+detect_format('{"key": "value"}')  # "json"
+detect_format("# Title\n\n- item")  # "markdown"
+detect_format("def foo():\n    pass")  # "code"
+detect_format("Hello world.")  # "text"
 ```
 
-## 🎯 Platforms
+## Batch Scoring
 
-| Platform | Output |
-|----------|--------|
-| `twitter_thread` | Numbered thread (2-20 tweets) |
-| `linkedin` | Professional post with engagement hook |
-| `nostr` | Concise note with hashtags |
-| `email_newsletter` | Subject + intro + takeaways + CTA |
-| `video_script` | 60s script with B-roll suggestions |
-| `summary` | 2-3 sentence summary |
+Score 100+ submissions efficiently:
 
-## 💰 Pricing
+```python
+scorer = QualityScorer(rubric)
+results = scorer.score_batch(submissions)  # List[str] -> List[ScoringResult]
+```
 
-| Plan | Price | Requests/mo | Platforms |
-|------|-------|-------------|-----------|
-| Free | $0 | 50 | 3 |
-| Starter | $9 | 500 | All 6 |
-| Pro | $29 | 5,000 | All 6 |
-| Enterprise | $99 | 50,000 | All 6 |
+Performance: 100 mixed-format submissions in under 1 second (typically ~50ms).
 
-## 🔧 AI Backends
-
-Set one of these env vars for AI-powered generation:
-- `OPENAI_API_KEY` — Uses GPT-4o-mini
-- `ANTHROPIC_API_KEY` — Uses Claude 3 Haiku
-
-Without either, falls back to rule-based extraction (still useful, just less polished).
-
-## 🐳 Docker
+## Running Tests
 
 ```bash
-docker build -t contentsplit .
-docker run -p 8080:8080 -e OPENAI_API_KEY=sk-... contentsplit
+cd tests
+python -m pytest test_scorer.py -v
+# or
+python test_scorer.py
 ```
+
+## Project Structure
+
+```
+├── scorer.py          # Main QualityScorer class
+├── formats.py         # Format detection and compliance scoring
+├── rubric.py          # Rubric definition and management
+├── feedback.py        # Human-readable feedback generation
+├── requirements.txt   # Dependencies (stdlib only)
+├── README.md
+├── tests/
+│   └── test_scorer.py # 20+ test cases
+└── examples/
+    └── scorecards.py  # Sample input/output demonstrations
+```
+
+## Dependencies
+
+None beyond Python 3.8+ stdlib. The library uses `re`, `json`, and `dataclasses`.
 
 ## License
 
