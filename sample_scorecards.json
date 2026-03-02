@@ -1,0 +1,282 @@
+[
+  {
+    "submission_id": "sample-01",
+    "weighted_score": 0.891875,
+    "quality_rating": "excellent",
+    "scores": {
+      "completeness": 1.0,
+      "format_compliance": 1.0,
+      "coverage": 0.5675,
+      "clarity": 1.0,
+      "validity": 1.0
+    },
+    "pass_threshold": true,
+    "detected_format": "json"
+  },
+  {
+    "submission_id": "sample-02",
+    "weighted_score": 0.90125,
+    "quality_rating": "excellent",
+    "scores": {
+      "completeness": 1.0,
+      "format_compliance": 1.0,
+      "coverage": 0.605,
+      "clarity": 1.0,
+      "validity": 1.0
+    },
+    "pass_threshold": true,
+    "detected_format": "json"
+  },
+  {
+    "submission_id": "sample-03",
+    "weighted_score": 0.592938,
+    "quality_rating": "fair",
+    "scores": {
+      "completeness": 0.236667,
+      "format_compliance": 0.95,
+      "coverage": 0.6025,
+      "clarity": 0.70875,
+      "validity": 0.75
+    },
+    "pass_threshold": false,
+    "detected_format": "markdown"
+  },
+  {
+    "submission_id": "sample-04",
+    "weighted_score": 0.416969,
+    "quality_rating": "needs_improvement",
+    "scores": {
+      "completeness": 0.143333,
+      "format_compliance": 0.6,
+      "coverage": 0.485,
+      "clarity": 0.451458,
+      "validity": 0.65
+    },
+    "pass_threshold": false,
+    "detected_format": "markdown"
+  },
+  {
+    "submission_id": "sample-05",
+    "weighted_score": 0.457065,
+    "quality_rating": "needs_improvement",
+    "scores": {
+      "completeness": 0.243333,
+      "format_compliance": 0.6125,
+      "coverage": 0.356429,
+      "clarity": 0.483056,
+      "validity": 1.0
+    },
+    "pass_threshold": false,
+    "detected_format": "code"
+  },
+  {
+    "submission_id": "sample-06",
+    "weighted_score": 0.438816,
+    "quality_rating": "needs_improvement",
+    "scores": {
+      "completeness": 0.163333,
+      "format_compliance": 0.6125,
+      "coverage": 0.395682,
+      "clarity": 0.455972,
+      "validity": 1.0
+    },
+    "pass_threshold": false,
+    "detected_format": "code"
+  },
+  {
+    "submission_id": "sample-07",
+    "weighted_score": 0.398809,
+    "quality_rating": "needs_improvement",
+    "scores": {
+      "completeness": 0.086667,
+      "format_compliance": 0.652,
+      "coverage": 0.447885,
+      "clarity": 0.474028,
+      "validity": 0.593333
+    },
+    "pass_threshold": false,
+    "detected_format": "text"
+  },
+  {
+    "submission_id": "sample-08",
+    "weighted_score": 0.476742,
+    "quality_rating": "needs_improvement",
+    "scores": {
+      "completeness": 0.093333,
+      "format_compliance": 0.656,
+      "coverage": 0.485,
+      "clarity": 0.910833,
+      "validity": 0.596667
+    },
+    "pass_threshold": false,
+    "detected_format": "text"
+  },
+  {
+    "submission_id": "sample-09",
+    "weighted_score": 0.87375,
+    "quality_rating": "excellent",
+    "scores": {
+      "completeness": 1.0,
+      "format_compliance": 1.0,
+      "coverage": 0.495,
+      "clarity": 1.0,
+      "validity": 1.0
+    },
+    "pass_threshold": true,
+    "detected_format": "json"
+  },
+  {
+    "submission_id": "sample-10",
+    "weighted_score": 0.5205,
+    "quality_rating": "fair",
+    "scores": {
+      "completeness": 0.206667,
+      "format_compliance": 0.8,
+      "coverage": 0.57,
+      "clarity": 0.573333,
+      "validity": 0.7
+    },
+    "pass_threshold": false,
+    "detected_format": "markdown"
+  },
+  {
+    "submission_id": "sample-11",
+    "weighted_score": 0.464,
+    "quality_rating": "needs_improvement",
+    "scores": {
+      "completeness": 0.143333,
+      "format_compliance": 0.5875,
+      "coverage": 0.47,
+      "clarity": 0.573333,
+      "validity": 1.0
+    },
+    "pass_threshold": false,
+    "detected_format": "code"
+  },
+  {
+    "submission_id": "sample-12",
+    "weighted_score": 0.47225,
+    "quality_rating": "needs_improvement",
+    "scores": {
+      "completeness": 0.083333,
+      "format_compliance": 0.5875,
+      "coverage": 0.47,
+      "clarity": 0.748333,
+      "validity": 1.0
+    },
+    "pass_threshold": false,
+    "detected_format": "code"
+  },
+  {
+    "submission_id": "sample-13",
+    "weighted_score": 0.484562,
+    "quality_rating": "needs_improvement",
+    "scores": {
+      "completeness": 0.1,
+      "format_compliance": 0.66,
+      "coverage": 0.4875,
+      "clarity": 0.937917,
+      "validity": 0.6
+    },
+    "pass_threshold": false,
+    "detected_format": "text"
+  },
+  {
+    "submission_id": "sample-14",
+    "weighted_score": 0.492813,
+    "quality_rating": "needs_improvement",
+    "scores": {
+      "completeness": 0.096667,
+      "format_compliance": 0.8,
+      "coverage": 0.6275,
+      "clarity": 0.54625,
+      "validity": 0.65
+    },
+    "pass_threshold": false,
+    "detected_format": "markdown"
+  },
+  {
+    "submission_id": "sample-15",
+    "weighted_score": 0.89125,
+    "quality_rating": "excellent",
+    "scores": {
+      "completeness": 1.0,
+      "format_compliance": 1.0,
+      "coverage": 0.565,
+      "clarity": 1.0,
+      "validity": 1.0
+    },
+    "pass_threshold": true,
+    "detected_format": "json"
+  },
+  {
+    "submission_id": "sample-16",
+    "weighted_score": 0.388913,
+    "quality_rating": "needs_improvement",
+    "scores": {
+      "completeness": 0.08,
+      "format_compliance": 0.648,
+      "coverage": 0.4425,
+      "clarity": 0.437917,
+      "validity": 0.59
+    },
+    "pass_threshold": false,
+    "detected_format": "text"
+  },
+  {
+    "submission_id": "sample-17",
+    "weighted_score": 0.468921,
+    "quality_rating": "needs_improvement",
+    "scores": {
+      "completeness": 0.086667,
+      "format_compliance": 0.652,
+      "coverage": 0.4825,
+      "clarity": 0.88375,
+      "validity": 0.593333
+    },
+    "pass_threshold": false,
+    "detected_format": "text"
+  },
+  {
+    "submission_id": "sample-18",
+    "weighted_score": 0.479108,
+    "quality_rating": "needs_improvement",
+    "scores": {
+      "completeness": 0.123333,
+      "format_compliance": 0.75,
+      "coverage": 0.515682,
+      "clarity": 0.654583,
+      "validity": 0.65
+    },
+    "pass_threshold": false,
+    "detected_format": "markdown"
+  },
+  {
+    "submission_id": "sample-19",
+    "weighted_score": 0.9,
+    "quality_rating": "excellent",
+    "scores": {
+      "completeness": 1.0,
+      "format_compliance": 1.0,
+      "coverage": 0.6,
+      "clarity": 1.0,
+      "validity": 1.0
+    },
+    "pass_threshold": true,
+    "detected_format": "json"
+  },
+  {
+    "submission_id": "sample-20",
+    "weighted_score": 0.465517,
+    "quality_rating": "needs_improvement",
+    "scores": {
+      "completeness": 0.086667,
+      "format_compliance": 0.652,
+      "coverage": 0.447885,
+      "clarity": 0.91875,
+      "validity": 0.593333
+    },
+    "pass_threshold": false,
+    "detected_format": "text"
+  }
+]
