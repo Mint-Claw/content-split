@@ -72,6 +72,32 @@ docker build -t contentsplit .
 docker run -p 8080:8080 -e OPENAI_API_KEY=sk-... contentsplit
 ```
 
+## ✅ Quality Scoring Module
+
+This repository also includes a deterministic quality scorer for structured submissions:
+
+- implementation: `quality_scorer.py`
+- tests: `tests/test_quality_scorer.py`
+- sample scorecards (20): `sample_scorecards.json`
+
+Run tests:
+
+```bash
+python3 -m unittest discover -s tests -p 'test_*.py'
+```
+
+Regenerate sample scorecards:
+
+```bash
+PYTHONPATH=. python3 scripts/generate_sample_scorecards.py
+```
+
+Evaluate scorer calibration against a provided ground-truth set:
+
+```bash
+PYTHONPATH=. python3 scripts/evaluate_ground_truth.py submissions.json ground_truth_scores.json 0.05
+```
+
 ## License
 
 MIT
