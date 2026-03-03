@@ -70,6 +70,19 @@ def evaluate_against_ground_truth(predictions: list[dict[str, Any]], ground_trut
     return sum(abs_errors) / len(abs_errors)
 
 
+def evaluate_ground_truth_submission_set(
+    submissions: list[str], ground_truth_scores: list[float], tolerance: float = 0.05
+) -> dict[str, Any]:
+    predictions = score_batch(submissions)
+    mae = evaluate_against_ground_truth(predictions, ground_truth_scores)
+    return {
+        "count": len(submissions),
+        "mae": round(mae, 6),
+        "tolerance": tolerance,
+        "within_tolerance": mae <= tolerance,
+    }
+
+
 def _is_json(text: str) -> bool:
     if not text.startswith("{") and not text.startswith("["):
         return False
@@ -237,4 +250,3 @@ def _quality_rating(weighted_score: float) -> str:
     if weighted_score >= 0.50:
         return "fair"
     return "needs_improvement"
-

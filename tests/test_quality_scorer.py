@@ -7,6 +7,7 @@ from quality_scorer import (
     WEIGHTS,
     detect_format,
     evaluate_against_ground_truth,
+    evaluate_ground_truth_submission_set,
     score_batch,
     score_submission,
 )
@@ -103,6 +104,22 @@ class BatchAndBenchmarkTests(unittest.TestCase):
             self.assertIn("submission_id", item)
             self.assertIn("weighted_score", item)
             self.assertIn("scores", item)
+
+    def test_ground_truth_submission_set_passes_within_tolerance(self):
+        submissions = [
+            '{"title":"Quarterly update","status":"on-track","owner":"ops"}',
+            "# Weekly Notes\n\n## Done\n- shipped parser\n- added tests\n",
+            "def normalize(value):\n    return str(value).strip().lower()\n",
+            "Narrative summary that includes context, decisions, and next actions.",
+        ]
+        prediction_scores = [score_submission(s)["weighted_score"] for s in submissions]
+        result = evaluate_ground_truth_submission_set(
+            submissions=submissions,
+            ground_truth_scores=prediction_scores,
+            tolerance=0.05,
+        )
+        self.assertTrue(result["within_tolerance"])
+        self.assertLessEqual(result["mae"], 0.05)
 
 
 if __name__ == "__main__":

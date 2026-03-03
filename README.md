@@ -92,6 +92,12 @@ Regenerate sample scorecards:
 PYTHONPATH=. python3 scripts/generate_sample_scorecards.py
 ```
 
+Evaluate scorer calibration against a provided ground-truth set:
+
+```bash
+PYTHONPATH=. python3 scripts/evaluate_ground_truth.py submissions.json ground_truth_scores.json 0.05
+```
+
 ## License
 
 MIT
