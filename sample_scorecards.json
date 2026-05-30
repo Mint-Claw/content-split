@@ -1,0 +1,27 @@
+[
+  {
+    "submission": "{\"title\": \"AI Report\", \"summary\": \"Analysis of trends\", \"sections\": [{\"name\": \"intro\", \"content\": \"Overview of AI\"}, {\"name\": \"findings\", \"content\": \"Key results\"}], \"conclusion\": \"AI is transformative\"}",
+    "expected_format": "json",
+    "scorecard": null
+  },
+  {
+    "submission": "# Complete Markdown Report\n\n## Introduction\nThis document provides a comprehensive analysis of the current state of natural language processing technologies.\n\n## Methodology\nWe employed a mixed-methods approach, combining quantitative metrics with qualitative assessment.\n\n## Results\nThe data demonstrates significant improvements in model performance across all benchmarks.\n\n## Discussion\nThese findings suggest that continued investment in transformer architectures will yield substantial benefits.\n\n## Conclusion\nNLP technology is rapidly advancing and will transform how humans interact with machines.\n\n## References\n- Brown et al. (2020) Language Models\n- Vaswani et al. (2017) Attention is All You Need",
+    "expected_format": "markdown",
+    "scorecard": null
+  },
+  {
+    "submission": "def process_data(items):\n    \"\"\"Process a list of items and return filtered results.\"\"\"\n    results = []\n    for item in items:\n        if item.is_valid():\n            transformed = transform(item)\n            results.append(transformed)\n    return results\n\n\ndef transform(item):\n    \"\"\"Apply transformation to an item.\"\"\"\n    return {\n        'id': item.id,\n        'name': item.name.upper(),\n        'score': calculate_score(item),\n    }\n\n\ndef calculate_score(item):\n    \"\"\"Calculate quality score for an item (0-100).\"\"\"\n    base = item.quality * 100\n    penalty = item.age * 0.5\n    return max(0, base - penalty)",
+    "expected_format": "code",
+    "scorecard": null
+  },
+  {
+    "submission": "This is a plain text submission. It contains multiple sentences that form a coherent paragraph. The content covers a single topic but in reasonable depth. However, it lacks the structure that markdown or JSON would provide. There are no section headers or data formatting elements present.",
+    "expected_format": "text",
+    "scorecard": null
+  },
+  {
+    "submission": "Bad json { missing quotes",
+    "expected_format": "text",
+    "scorecard": null
+  }
+]
