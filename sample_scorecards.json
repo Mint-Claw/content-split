@@ -1,0 +1,46 @@
+[
+  {
+    "name": "complete-json-submission",
+    "scorecard": {
+      "weighted_score": 0.7753,
+      "quality_rating": "good",
+      "scores": {
+        "completeness": 0.7273,
+        "format_compliance": 1.0,
+        "coverage": 0.4286,
+        "clarity": 1.0,
+        "validity": 1.0
+      },
+      "feedback": [
+        "Detected format: json.",
+        "Address more rubric requirements and key concepts."
+      ],
+      "pass_threshold": true,
+      "detected_format": "json"
+    }
+  },
+  {
+    "name": "placeholder-text-submission",
+    "scorecard": {
+      "weighted_score": 0.3022,
+      "quality_rating": "poor",
+      "scores": {
+        "completeness": 0.4239,
+        "format_compliance": 0.2,
+        "coverage": 0.0,
+        "clarity": 0.6,
+        "validity": 0.45
+      },
+      "feedback": [
+        "Detected format: text.",
+        "Expected json, but detected text.",
+        "Address more rubric requirements and key concepts.",
+        "Match the requested output format more closely.",
+        "Add more required details or fill empty fields.",
+        "Remove placeholders and fix invalid syntax or structure."
+      ],
+      "pass_threshold": false,
+      "detected_format": "text"
+    }
+  }
+]

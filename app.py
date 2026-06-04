@@ -17,6 +17,7 @@ from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 
 from middleware import validate_api_key, track_usage, get_usage_stats, get_or_create_key, PLANS
+from quality_scorer import score_structured_submission
 
 app = FastAPI(
     title="ContentSplit",
@@ -55,6 +56,23 @@ class RepurposeResponse(BaseModel):
     results: dict
     hashtags: Optional[dict] = None
     created_at: str
+
+
+class QualityScoreRequest(BaseModel):
+    submission: object = Field(..., description="Structured submission to score. Accepts JSON, markdown, code, or text.")
+    expected_format: Optional[str] = Field(default=None, description="Expected format: json, markdown, code, or text")
+    requirements: list[str] = Field(default=[], description="Rubric requirements or key concepts to cover")
+    required_sections: list[str] = Field(default=[], description="Required section names or headings")
+    pass_threshold: float = Field(default=0.70, ge=0, le=1)
+
+
+class QualityScoreResponse(BaseModel):
+    weighted_score: float
+    quality_rating: str
+    scores: dict
+    feedback: list[str]
+    pass_threshold: bool
+    detected_format: str
 
 
 # ── Content Generation (using prompts, model-agnostic) ────────────────────
@@ -373,6 +391,19 @@ async def repurpose_content(req: RepurposeRequest, user: dict = Depends(validate
         results=results,
         hashtags=hashtags,
         created_at=datetime.now().isoformat(),
+    )
+
+
+@app.post("/api/quality-score", response_model=QualityScoreResponse)
+async def quality_score(req: QualityScoreRequest, user: dict = Depends(validate_api_key)):
+    """Score a structured submission against a deterministic quality rubric."""
+    track_usage(user.get("key", "anonymous"))
+    return score_structured_submission(
+        req.submission,
+        expected_format=req.expected_format,
+        requirements=req.requirements,
+        required_sections=req.required_sections,
+        pass_threshold=req.pass_threshold,
     )
 
 
